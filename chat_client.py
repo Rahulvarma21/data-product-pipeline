@@ -114,13 +114,14 @@ def run_chat_completion(
         return None
 
     reply = response.choices[0].message.content or ""
+    full_response = response.model_dump()
     usage = (
         response.usage.model_dump()
         if getattr(response, "usage", None) is not None
         else "unavailable"
     )
 
-    logger.info("Incoming response: %s", json.dumps({"content": reply}, ensure_ascii=False))
+    logger.info("Incoming response: %s", json.dumps(full_response, ensure_ascii=False))
     logger.info("Token usage: %s", json.dumps(usage))
 
     return reply
